@@ -1,0 +1,1331 @@
+{
+ "name": "Athena",
+ "model": "Oxford Instruments Proteox (DECS)",
+ "fridge": {
+  "dashboardUrl": "http://0.0.0.0:8088",
+  "historyApiUrl": "http://0.0.0.0:8090"
+ },
+ "decsDirect": {
+  "routerUrl": "ws://192.168.1.254:8080/ws",
+  "realm": "ucss"
+ },
+ "water": {
+  "piUrl": "http://0.0.0.0",
+  "relayUrl": "http://0.0.0.0:8089/v1/chilled-water",
+  "order": [
+   "pi"
+  ]
+ },
+ "views": {
+  "hidden": [],
+  "extra": [
+   {
+    "uri": "oi.decs.temperature_control.DRI_MIX_CL.setpoint",
+    "label": "MXC loop setpoint",
+    "panel": "temperatures",
+    "pin3d": "none"
+   },
+   {
+    "uri": "oi.decs.temperature_control.SRB_GGS_CL.setpoint",
+    "label": "Sorb loop setpoint",
+    "panel": "temperatures",
+    "pin3d": "none"
+   },
+   {
+    "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.helium.temperature",
+    "label": "PTR He",
+    "panel": "none",
+    "pin3d": "cmp"
+   },
+   {
+    "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.inlet_water.temperature",
+    "label": "PTR water in",
+    "panel": "none",
+    "pin3d": "cmp"
+   }
+  ]
+ },
+ "endpoints": {
+  "PTR1-PT1-S": {
+   "label": "PTR stage 1",
+   "uri": "oi.decs.temperature_control.PTR1_PT1_S.temperature",
+   "visa": "get_PT1_T1"
+  },
+  "PTR1-PT2-S": {
+   "label": "PTR stage 2",
+   "uri": "oi.decs.temperature_control.PTR1_PT2_S.temperature",
+   "visa": "get_PT2_T1"
+  },
+  "DRI-PT1-S": {
+   "label": "PT1 plate",
+   "uri": "oi.decs.temperature_control.DRI_PT1_S.temperature",
+   "visa": "get_DR1_T"
+  },
+  "DRI-PT2-S": {
+   "label": "PT2 plate",
+   "uri": "oi.decs.temperature_control.DRI_PT2_S.temperature",
+   "visa": "get_DR2_T"
+  },
+  "DRI-STL-S": {
+   "label": "Still",
+   "uri": "oi.decs.temperature_control.DRI_STL_S.temperature",
+   "visa": "get_STILL_T"
+  },
+  "DRI-CLD-S": {
+   "label": "Cold plate",
+   "uri": "oi.decs.temperature_control.DRI_CLD_S.temperature",
+   "visa": "get_CP_T"
+  },
+  "DRI-MIX-S": {
+   "label": "Mixing chamber",
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.DRI_MIX_S.temperature",
+   "visa": "get_MC_T"
+  },
+  "SRB-GGS-S": {
+   "label": "Sorb",
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_S.temperature",
+   "visa": "get_SRB_T"
+  },
+  "3CL-PG-01": {
+   "label": "Mixture tank",
+   "uri": "oi.decs.proteox.3CL_PG_01.pressure",
+   "visa": "get_P1_P"
+  },
+  "3CL-PG-02": {
+   "label": "Turbo inlet",
+   "uri": "oi.decs.proteox.3CL_PG_02.pressure",
+   "visa": "get_P2_P"
+  },
+  "3CL-PG-03": {
+   "label": "Still line",
+   "uri": "oi.decs.proteox.3CL_PG_03.pressure",
+   "visa": "get_P3_P"
+  },
+  "3CL-PG-04": {
+   "label": "Forepump exhaust",
+   "uri": "oi.decs.proteox.3CL_PG_04.pressure",
+   "visa": "get_P4_P"
+  },
+  "3CL-PG-05": {
+   "label": "Compressor output pressure",
+   "uri": "oi.decs.proteox.3CL_PG_05.pressure",
+   "visa": "get_P5_P"
+  },
+  "3CL-PG-06": {
+   "label": "Condensing pressure",
+   "uri": "oi.decs.proteox.3CL_PG_06.pressure",
+   "visa": "get_P6_P"
+  },
+  "3SP-PG-01": {
+   "label": "Service panel",
+   "uri": "oi.decs.proteox.3SP_PG_01.pressure"
+  },
+  "OVC-PG-01": {
+   "label": "OVC",
+   "uri": "oi.decs.proteox.OVC_PG_01.pressure",
+   "visa": "get_OVC_P"
+  },
+  "DRI-MIX-H": {
+   "label": "Mixing chamber",
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.DRI_MIX_H.power",
+   "visa": "get_MC_H"
+  },
+  "DRI-MIX-H:setpoint": {
+   "label": "Mixing chamber loop setpoint",
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.setpoint"
+  },
+  "DRI-STL-H": {
+   "label": "Still",
+   "uri": "oi.decs.temperature_control.DRI_STL_H.power",
+   "visa": "get_STILL_H"
+  },
+  "SRB-GGS-H": {
+   "label": "Sorb",
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_H.power"
+  },
+  "SRB-GGS-H:setpoint": {
+   "label": "Sorb loop setpoint",
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.setpoint"
+  },
+  "AV-01": {
+   "label": "AV-01",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_01.state"
+  },
+  "AV-02": {
+   "label": "AV-02",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_02.state"
+  },
+  "AV-03": {
+   "label": "AV-03",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_03.state"
+  },
+  "AV-04": {
+   "label": "AV-04",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_04.state"
+  },
+  "AV-05": {
+   "label": "AV-05",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_05.state"
+  },
+  "AV-06": {
+   "label": "AV-06",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_06.state"
+  },
+  "AV-07": {
+   "label": "AV-07",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_07.state"
+  },
+  "AV-08": {
+   "label": "AV-08",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_08.state"
+  },
+  "OVC-AV-01": {
+   "label": "OVC-AV-01",
+   "uri": "oi.decs.proteox.OVC_AV_01.state"
+  },
+  "PS-02": {
+   "label": "PS-02",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_PS_02.state"
+  },
+  "PS-03": {
+   "label": "PS-03",
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_PS_03.state"
+  },
+  "CP-01": {
+   "label": "Compressor",
+   "uri": "oi.decs.proteox.3CL_CP_01.state"
+  },
+  "CP-01:runtime": {
+   "label": "Compressor runtime",
+   "uri": "oi.decs.proteox.3CL_CP_01.operating_hours.count",
+   "visa": "get_CP01_RUNTIME"
+  },
+  "CP-01:service": {
+   "label": "Compressor time to service",
+   "visa": "CP01_SERVICE_HOURS"
+  },
+  "FP-01": {
+   "label": "Forepump",
+   "uri": "oi.decs.proteox.3CL_FP_01.state"
+  },
+  "FP-01:runtime": {
+   "label": "Forepump runtime",
+   "uri": "oi.decs.proteox.3CL_FP_01.operating_hours.count",
+   "visa": "get_FP01_RUNTIME"
+  },
+  "FP-01:service": {
+   "label": "Forepump time to service",
+   "visa": "FP01_SERVICE_HOURS"
+  },
+  "TP-01": {
+   "label": "Turbo pump",
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.state"
+  },
+  "TP-01:runtime": {
+   "label": "Turbo pump runtime",
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.operating_hours.count",
+   "visa": "get_TP01_RUNTIME"
+  },
+  "PTR-01": {
+   "label": "PTR compressor",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.state"
+  },
+  "PTR-01:runtime": {
+   "label": "PTR compressor runtime",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.operating_hours.count",
+   "visa": "get_PTR01_RUNTIME"
+  },
+  "TP": {
+   "label": "Turbo group",
+   "uri": "oi.decs.proteox.3CL_TP.state"
+  },
+  "PTR": {
+   "label": "Pulse-tube group",
+   "uri": "oi.decs.proteox.3CL_PTR.state"
+  },
+  "PTR-01:water-in": {
+   "label": "Water in",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.inlet_water.temperature"
+  },
+  "PTR-01:water-out": {
+   "label": "Water out",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.outlet_water.temperature"
+  },
+  "PTR-01:water-out2": {
+   "label": "Water out 2",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.outlet2_water.temperature"
+  },
+  "PTR-01:helium": {
+   "label": "He discharge",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.helium.temperature"
+  },
+  "PTR-01:helium-cooler": {
+   "label": "He cooler",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.cooler_helium.temperature"
+  },
+  "PTR-01:helium-cooler2": {
+   "label": "He cooler 2",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.cooler2_helium.temperature"
+  },
+  "PTR-01:helium-comp2": {
+   "label": "He compressor 2",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.compresor2_helium.temperature"
+  },
+  "PTR-01:oil": {
+   "label": "Oil",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.oil.temperature"
+  },
+  "PTR-01:p-high": {
+   "label": "High side",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.high_side.pressure"
+  },
+  "PTR-01:p-low": {
+   "label": "Low side",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.low_side.pressure"
+  },
+  "PTR-01:motor": {
+   "label": "Motor current",
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.motor.current"
+  },
+  "UPS:state": {
+   "label": "UPS state",
+   "uri": "oi.decs.proteox.AUX_UPS.state"
+  },
+  "UPS:rag_status": {
+   "label": "UPS rag_status",
+   "uri": "oi.decs.proteox.AUX_UPS.rag_status"
+  },
+  "fridge:state": {
+   "label": "Fridge state",
+   "uri": "oi.decs.proteox.state"
+  },
+  "fridge:status_message": {
+   "label": "Fridge status message",
+   "uri": "oi.decs.proteox.status_message"
+  },
+  "fridge:exit_condition": {
+   "label": "Fridge exit condition",
+   "uri": "oi.decs.proteox.exit_condition"
+  },
+  "fridge:monitored_entity": {
+   "label": "Fridge monitored entity",
+   "uri": "oi.decs.proteox.monitored_entity"
+  },
+  "fridge:rag_status": {
+   "label": "Fridge rag status",
+   "uri": "oi.decs.proteox.rag_status"
+  },
+  "fridge:active_errors": {
+   "label": "Fridge active errors",
+   "uri": "oi.decs.proteox.active_errors"
+  },
+  "session:control_mode": {
+   "label": "control mode",
+   "uri": "oi.decs.sessionmanager.system_control_mode"
+  },
+  "session:controller": {
+   "label": "controller",
+   "uri": "oi.decs.sessionmanager.system_controller"
+  },
+  "CW-IN": {
+   "label": "Chilled water intake (spike filtered)",
+   "visa": "chilled_water_intake"
+  },
+  "CW-IN-RAW": {
+   "label": "Chilled water intake (raw)",
+   "visa": "chilled_water_intake_raw"
+  }
+ },
+ "limitDefaults": {
+  "PTR1-PT1-S": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      30,
+      60
+     ],
+     "alarm": [
+      null,
+      80
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      320
+     ]
+    }
+   },
+   "better": "low",
+   "source": "MAN-NS-0002 rev H 3.1 p.32: PTR 1st stage ~50 K, 2nd stage ~4 K",
+   "derived": true
+  },
+  "PTR1-PT2-S": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      2.5,
+      4.5
+     ],
+     "alarm": [
+      null,
+      6
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      320
+     ]
+    }
+   },
+   "better": "low",
+   "source": "MAN-NS-0002 rev H 3.1 p.32: PTR 1st stage ~50 K, 2nd stage ~4 K; MAN-NS-0002 rev H 8.2.10.2 p.260: pre-circulation needs PTR stage 2 < 4.5 K",
+   "derived": true
+  },
+  "DRI-PT1-S": {
+   "sensorRange": [
+    11,
+    300
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      30,
+      65
+     ],
+     "alarm": [
+      null,
+      90
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      320
+     ]
+    }
+   },
+   "better": "low",
+   "source": "MAN-NS-0002 rev H App. A p.341: DRI-PT1-S PT100, range 11-300 K; MAN-NS-0002 rev H 3.1 p.32: PTR 1st stage ~50 K, 2nd stage ~4 K",
+   "derived": true
+  },
+  "DRI-PT2-S": {
+   "sensorRange": [
+    1.2,
+    300
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      2.5,
+      4.5
+     ],
+     "alarm": [
+      null,
+      6
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      320
+     ]
+    }
+   },
+   "better": "low",
+   "source": "MAN-NS-0002 rev H App. A p.342: DRI-PT2-S Cernox, range 1.2-300 K; MAN-NS-0002 rev H 8.2.10.2 p.260: pre-circulation needs PTR stage 2 < 4.5 K",
+   "derived": true
+  },
+  "DRI-STL-S": {
+   "sensorRange": [
+    0.03,
+    190
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      0.5,
+      1.2
+     ],
+     "alarm": [
+      null,
+      2.0
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      320
+     ]
+    }
+   },
+   "better": "band",
+   "source": "MAN-NS-0002 rev H App. A p.342: DRI-STL-S RuOx, range 0.030-190 K",
+   "derived": true
+  },
+  "DRI-CLD-S": {
+   "sensorRange": [
+    0.03,
+    150
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      0.03,
+      0.25
+     ],
+     "alarm": [
+      null,
+      0.5
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      320
+     ]
+    }
+   },
+   "better": "low",
+   "source": "MAN-NS-0002 rev H App. A p.342: DRI-CLD-S RuOx, range 0.030-150 K",
+   "derived": true
+  },
+  "DRI-MIX-S": {
+   "sensorRange": [
+    0.0005,
+    45
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      0.007,
+      0.03
+     ],
+     "alarm": [
+      null,
+      1.5
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      320
+     ]
+    }
+   },
+   "better": "low",
+   "source": "MAN-NS-0002 rev H App. A p.342: DRI-MIX-S01 RuOx (10 mK calibrated), range 0.0005-45 K; MAN-NS-0002 rev H p.37: intended use, mixing chamber plate below 10 mK; lowest seen on this fridge ~7 mK (user); MAN-NS-0002 rev H 8.1.2.4 p.184: DRI-MIX-S01 > 1.5 K needs manual control",
+   "derived": true
+  },
+  "SRB-GGS-S": {
+   "sensorRange": [
+    0.03,
+    190
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      6
+     ],
+     "alarm": [
+      null,
+      10
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      320
+     ]
+    }
+   },
+   "better": "band",
+   "source": "MAN-NS-0002 rev H App. A p.343: SRB-GGS-S RuOx, range 0.030-190 K; MAN-NS-0002 rev H 8.1.2.1 p.178: GGHS on->off DRI-MIX-S01 < 6 K; GGHS off->condensing SRB-GGS-S < 6 K",
+   "derived": true
+  },
+  "OVC-PG-01": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      0.1
+     ],
+     "alarm": [
+      null,
+      1.0
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      null
+     ]
+    }
+   },
+   "better": "low",
+   "fill": {
+    "mode": "vacuum-log",
+    "floor": 0.01
+   },
+   "source": "MAN-NS-0002 rev H 8.1.2.1 p.177: pump down->precool OVC-PG-01 < 1.0 Pa",
+   "derived": true
+  },
+  "3CL-PG-01": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      1500
+     ],
+     "alarm": [
+      null,
+      85000
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      84000
+     ],
+     "alarm": [
+      null,
+      87000
+     ]
+    }
+   },
+   "better": "band",
+   "fill": {
+    "mode": "level"
+   },
+   "source": "MAN-NS-0002 rev H Table 66 p.369: 3CL-GT-01 max working pressure 85 kPa; 8.1.2.3 p.183: condensing->circulating 3CL-PG-01 < 1500 Pa; collect mix ends > 87 kPa; site: GT-01 full at about 84 kPa on this fridge (user)",
+   "derived": false
+  },
+  "3CL-PG-02": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      10
+     ],
+     "alarm": [
+      null,
+      100
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      null
+     ]
+    }
+   },
+   "better": "low",
+   "fill": {
+    "mode": "vacuum-log",
+    "floor": 0.01
+   },
+   "source": "MAN-NS-0002 rev H 11.5.1 p.303: turbo started once 3CL-PG-02 is ~100 Pa",
+   "derived": true
+  },
+  "3CL-PG-03": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      100,
+      800
+     ],
+     "alarm": [
+      null,
+      1500
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      null
+     ]
+    }
+   },
+   "better": "band",
+   "fill": {
+    "mode": "level"
+   },
+   "source": "MAN-NS-0002 rev H 11.4.1 p.285: 3CL-PG-03 in the 100-800 Pa range",
+   "derived": true
+  },
+  "3CL-PG-04": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      70000
+     ],
+     "alarm": [
+      null,
+      110000
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      110000
+     ],
+     "alarm": [
+      null,
+      120000
+     ]
+    }
+   },
+   "better": "low",
+   "fill": {
+    "mode": "vacuum"
+   },
+   "source": "MAN-NS-0002 rev H Table 26 p.184: bypass on < 70.00 kPa (PG-04 and PG-05), off > 70.75 kPa; MAN-NS-0002 rev H Table 2 p.29: 3CL-PS-02 interlock for 3CL-FP-01 at 21 kPa gauge",
+   "derived": true
+  },
+  "3CL-PG-05": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      70000
+     ],
+     "alarm": [
+      null,
+      280000
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      280000
+     ],
+     "alarm": [
+      null,
+      300000
+     ]
+    }
+   },
+   "better": "low",
+   "fill": {
+    "mode": "vacuum"
+   },
+   "source": "MAN-NS-0002 rev H Table 26 p.184: bypass on < 70.00 kPa (PG-04 and PG-05), off > 70.75 kPa; MAN-NS-0002 rev H Table 2 p.29: 3CL-PS-03 interlock for 3CL-CP-01 at 207 kPa gauge",
+   "derived": true
+  },
+  "3CL-PG-06": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      70000
+     ],
+     "alarm": [
+      null,
+      85000
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      null
+     ]
+    }
+   },
+   "better": "low",
+   "fill": {
+    "mode": "vacuum"
+   },
+   "source": "MAN-NS-0002 rev H 8.2.7 p.216 / Table 54 p.328: rising 3CL-PG-04/05/06 while circulating = developing blockage",
+   "derived": true
+  },
+  "3SP-PG-01": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      150000
+     ],
+     "alarm": [
+      null,
+      200000
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      150000
+     ],
+     "alarm": [
+      null,
+      200000
+     ]
+    }
+   },
+   "better": "band",
+   "fill": {
+    "mode": "level"
+   },
+   "source": "MAN-NS-0002 rev H Table 66 p.369: 3SP-VP-01 max working pressure 200 kPa",
+   "derived": true
+  },
+  "DRI-STL-H": {
+   "sensorRange": [
+    0,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      0,
+      0.025
+     ],
+     "alarm": [
+      null,
+      0.05
+     ]
+    },
+    "warm": {
+     "optimal": [
+      0,
+      0.001
+     ],
+     "alarm": [
+      null,
+      0.025
+     ]
+    }
+   },
+   "better": "band",
+   "source": "MAN-NS-0002 rev H Table 26 p.184: still power > 25 mW switches compressor bypass off; 8.2.11 p.261: optimum from factory test",
+   "derived": true
+  },
+  "DRI-MIX-H": {
+   "sensorRange": [
+    0,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      0,
+      0.001
+     ],
+     "alarm": [
+      null,
+      0.01
+     ]
+    },
+    "warm": {
+     "optimal": [
+      0,
+      0.001
+     ],
+     "alarm": [
+      null,
+      0.01
+     ]
+    }
+   },
+   "better": "band",
+   "source": "MAN-NS-0002 rev H 8.2.11 p.261 (heater off at base)",
+   "derived": true
+  },
+  "SRB-GGS-H": {
+   "sensorRange": [
+    0,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      0,
+      0.0001
+     ],
+     "alarm": [
+      null,
+      null
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      null
+     ]
+    }
+   },
+   "better": "band",
+   "source": "MAN-NS-0002 rev H cooldown: sorb heater only during pre-cool (setpoint 20 K)",
+   "derived": true
+  },
+  "CP-01:service": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      500,
+      null
+     ],
+     "alarm": [
+      0,
+      null
+     ]
+    },
+    "warm": {
+     "optimal": [
+      500,
+      null
+     ],
+     "alarm": [
+      0,
+      null
+     ]
+    }
+   },
+   "better": "high",
+   "source": "Existing Grafana service schedule (config/pumps.json): CP 8000 h, FP 22000 h",
+   "derived": false
+  },
+  "FP-01:service": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      500,
+      null
+     ],
+     "alarm": [
+      0,
+      null
+     ]
+    },
+    "warm": {
+     "optimal": [
+      500,
+      null
+     ],
+     "alarm": [
+      0,
+      null
+     ]
+    }
+   },
+   "better": "high",
+   "source": "Existing Grafana service schedule (config/pumps.json): CP 8000 h, FP 22000 h",
+   "derived": false
+  },
+  "PTR-01:water-in": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      5,
+      20
+     ],
+     "alarm": [
+      4,
+      25
+     ]
+    },
+    "warm": {
+     "optimal": [
+      5,
+      25
+     ],
+     "alarm": [
+      4,
+      28
+     ]
+    }
+   },
+   "better": "band",
+   "source": "PROVISIONAL - MAN-NS-0002 rev H pp.381-384 list the PTR compressor getters only; limits must come from the SHI F-100 compressor manual (not provided). Set around the 2026-12-20 operating point (water in 11 degC, out 31-32 degC, helium 55 degC, high 2.19 MPa, low 0.47 MPa)",
+   "derived": true
+  },
+  "PTR-01:water-out": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      38
+     ],
+     "alarm": [
+      null,
+      45
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      38
+     ],
+     "alarm": [
+      null,
+      45
+     ]
+    }
+   },
+   "better": "low",
+   "source": "PROVISIONAL - MAN-NS-0002 rev H pp.381-384 list the PTR compressor getters only; limits must come from the SHI F-100 compressor manual (not provided). Set around the 2026-12-20 operating point (water in 11 degC, out 31-32 degC, helium 55 degC, high 2.19 MPa, low 0.47 MPa)",
+   "derived": true
+  },
+  "PTR-01:water-out2": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      38
+     ],
+     "alarm": [
+      null,
+      45
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      38
+     ],
+     "alarm": [
+      null,
+      45
+     ]
+    }
+   },
+   "better": "low",
+   "source": "PROVISIONAL - MAN-NS-0002 rev H pp.381-384 list the PTR compressor getters only; limits must come from the SHI F-100 compressor manual (not provided). Set around the 2026-12-20 operating point (water in 11 degC, out 31-32 degC, helium 55 degC, high 2.19 MPa, low 0.47 MPa)",
+   "derived": true
+  },
+  "PTR-01:helium": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      70
+     ],
+     "alarm": [
+      null,
+      85
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      70
+     ],
+     "alarm": [
+      null,
+      85
+     ]
+    }
+   },
+   "better": "low",
+   "source": "PROVISIONAL - MAN-NS-0002 rev H pp.381-384 list the PTR compressor getters only; limits must come from the SHI F-100 compressor manual (not provided). Set around the 2026-12-20 operating point (water in 11 degC, out 31-32 degC, helium 55 degC, high 2.19 MPa, low 0.47 MPa)",
+   "derived": true
+  },
+  "PTR-01:helium-cooler": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      30
+     ],
+     "alarm": [
+      null,
+      40
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      30
+     ],
+     "alarm": [
+      null,
+      40
+     ]
+    }
+   },
+   "better": "low",
+   "source": "PROVISIONAL - MAN-NS-0002 rev H pp.381-384 list the PTR compressor getters only; limits must come from the SHI F-100 compressor manual (not provided). Set around the 2026-12-20 operating point (water in 11 degC, out 31-32 degC, helium 55 degC, high 2.19 MPa, low 0.47 MPa)",
+   "derived": true
+  },
+  "PTR-01:helium-cooler2": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      30
+     ],
+     "alarm": [
+      null,
+      40
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      30
+     ],
+     "alarm": [
+      null,
+      40
+     ]
+    }
+   },
+   "better": "low",
+   "source": "PROVISIONAL - MAN-NS-0002 rev H pp.381-384 list the PTR compressor getters only; limits must come from the SHI F-100 compressor manual (not provided). Set around the 2026-12-20 operating point (water in 11 degC, out 31-32 degC, helium 55 degC, high 2.19 MPa, low 0.47 MPa)",
+   "derived": true
+  },
+  "PTR-01:p-high": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      1900000.0,
+      2400000.0
+     ],
+     "alarm": [
+      1500000.0,
+      2600000.0
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      2600000.0
+     ]
+    }
+   },
+   "better": "band",
+   "source": "PROVISIONAL - MAN-NS-0002 rev H pp.381-384 list the PTR compressor getters only; limits must come from the SHI F-100 compressor manual (not provided). Set around the 2026-12-20 operating point (water in 11 degC, out 31-32 degC, helium 55 degC, high 2.19 MPa, low 0.47 MPa)",
+   "derived": true
+  },
+  "PTR-01:p-low": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      350000.0,
+      600000.0
+     ],
+     "alarm": [
+      250000.0,
+      800000.0
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      null
+     ],
+     "alarm": [
+      null,
+      2600000.0
+     ]
+    }
+   },
+   "better": "band",
+   "source": "PROVISIONAL - MAN-NS-0002 rev H pp.381-384 list the PTR compressor getters only; limits must come from the SHI F-100 compressor manual (not provided). Set around the 2026-12-20 operating point (water in 11 degC, out 31-32 degC, helium 55 degC, high 2.19 MPa, low 0.47 MPa)",
+   "derived": true
+  },
+  "CW-IN": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      12.5
+     ],
+     "alarm": [
+      null,
+      13.0
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      12.5
+     ],
+     "alarm": [
+      null,
+      13.0
+     ]
+    }
+   },
+   "better": "low",
+   "source": "Existing SD2 alarm rule (alerts/CHILLED-WATER.md): > 13 degC for 60 s, recover <= 12.5 degC; MAN-NS-0002 rev H p.370 defers flow/inlet temperature to the HiPace 400 and PTR compressor manuals",
+   "derived": false
+  },
+  "CW-IN-RAW": {
+   "sensorRange": [
+    null,
+    null
+   ],
+   "profiles": {
+    "cold": {
+     "optimal": [
+      null,
+      12.5
+     ],
+     "alarm": [
+      null,
+      13.0
+     ]
+    },
+    "warm": {
+     "optimal": [
+      null,
+      12.5
+     ],
+     "alarm": [
+      null,
+      13.0
+     ]
+    }
+   },
+   "better": "low",
+   "source": "Existing SD2 alarm rule (alerts/CHILLED-WATER.md): > 13 degC for 60 s, recover <= 12.5 degC; MAN-NS-0002 rev H p.370 defers flow/inlet temperature to the HiPace 400 and PTR compressor manuals",
+   "derived": false
+  }
+ },
+ "flowModel": "../flow/proteox-3cl.json",
+ "stateModel": "../states/proteox-3cl.json",
+ "_todo": "Template: set the addresses for this fridge, check DECS endpoint names with tools/decs_probe.py and Settings > Endpoint names, then tune limitDefaults."
+}

@@ -1,0 +1,9 @@
+:root{
+/* Two radii only (+0 for plots and hazard edges) */
+--radius-module:20px;--radius-pill:9999px;--radius-0:0px;
+/* Strokes */
+--stroke-container:3px;--stroke-inner:2px;--stroke-hair:1px;--stroke-spine:2.5px;
+/* Hard 2D offset shadows, zero blur */
+--shadow-hard:4px 4px 0 var(--shadow-ink);--shadow-hard-sm:2px 2px 0 var(--shadow-ink);--shadow-pressed:0 0 0 var(--shadow-ink);
+--press-shift:translate(2px,2px);/* @kind other */
+}

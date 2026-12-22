@@ -1,0 +1,11 @@
+/* Soft layer — gradient surfaces (radial glow from one corner) + pastel module tones. No stroke, no hard shadow. Leans Day theme. */
+:root{
+--pastel-lilac:#DCCBF7;--pastel-butter:#F4F59A;--pastel-sky:#C9D6FF;--pastel-mint:#C8F0DC;--pastel-sage:#C3D9B8;--pastel-peach:#FFD3B8;--pastel-stone:#DAD5C6;
+--grad-ink-orange:radial-gradient(130% 115% at 100% 100%,#FA6800 0%,#C85300 24%,rgba(5,7,10,0) 74%),#05070A;/* @kind color */
+--grad-ink-teal:radial-gradient(130% 115% at 100% 100%,#00ABA9 0%,#0B7F84 24%,rgba(5,7,10,0) 74%),#05070A;/* @kind color */
+--grad-ink-lime:radial-gradient(130% 115% at 100% 100%,#C5F843 0%,#5C7F12 26%,rgba(5,7,10,0) 74%),#05070A;/* @kind color */
+--grad-paper-orange:radial-gradient(130% 115% at 100% 100%,#FA6800 0%,#FFB27A 32%,rgba(242,245,247,0) 78%),#F2F5F7;/* @kind color */
+--grad-paper-teal:radial-gradient(130% 115% at 100% 100%,#00ABA9 0%,#8FE0DF 32%,rgba(242,245,247,0) 78%),#F2F5F7;/* @kind color */
+--grad-orange-magenta:radial-gradient(130% 115% at 100% 100%,#D80073 0%,#E8344A 30%,rgba(250,104,0,0) 78%),#FA6800;/* @kind color */
+--radius-soft:20px;--dur-roll:600ms;/* @kind other */--dur-stagger:60ms;/* @kind other */--tilt-max:6deg;/* @kind other */
+}

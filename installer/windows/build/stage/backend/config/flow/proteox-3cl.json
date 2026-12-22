@@ -1,0 +1,63 @@
+{
+ "name": "Proteox 3CL closed-loop circuit",
+ "source": "DECS GUI schematic (live screen 2026-12-20) + Proteox manual MAN-NS-0002 rev H pp.177-184, 285-291",
+ "rules": [
+  "An edge carries gas when it is open (automatic valve Open, manual valve at its normal or set position, pump running) and lies on a path from a source to a sink that passes through at least one running pump.",
+  "Pipes are bidirectional; pumps only pass gas inlet -> outlet. A stopped turbo is an open pipe towards the lower of the two pressures in passWhenOff: the forepump draws the still through it (condensing, warm-up), and tank gas flows back through it when DECS flushes the still. FP-01 and CP-01 block when off.",
+  "The tank fills through AV-06 when AV-04 is closed (the tank is then the only way out for the pumps; the two gauges read the same within their offset), otherwise when the compressor side (PG-05) is above the tank (PG-01).",
+  "The dilution unit's condensing side is normally a sink. It is a source when AV-08 is open (FP-01 empties the trap and condensing line, warm-up) and while it equalises into the tank through AV-04 and AV-06 (PG-06 above PG-05). A source marked driven moves gas by pressure alone, without a pump.",
+  "Manual valves have no DECS endpoint: their normal position (N.O./N.C.) is assumed.",
+  "oneWay edges pass gas a -> b only: AV-08 leads to the FP-01 inlet, AV-07 is the tank outlet (GT-01 -> line, PG-03 sits after it), AV-06 connects the tank both ways to the high-pressure side (return during collect, buffer in high-T mode, user 2026-12-20)."
+ ],
+ "sources": [
+  {"node": "DRs", "label": "Dilution unit (still outlet)"},
+  {"node": "GT", "label": "Mixture tank GT-01", "when": {"pressureAbove": ["3CL-PG-01", "3CL-PG-03"]}},
+  {"node": "GT", "label": "Mixture tank GT-01, flushing the still", "driven": true, "when": {"open": ["AV-07"], "closed": ["AV-02"], "pressureAbove": ["3CL-PG-01", "3CL-PG-03"]}},
+  {"node": "DRc", "label": "Condensing line and trap, emptied by FP-01 through AV-08", "when": {"open": ["AV-08"]}},
+  {"node": "DRc", "label": "Condensing line and trap, equalising into the tank", "driven": true, "when": {"open": ["AV-04", "AV-06"], "pressureAbove": ["3CL-PG-06", "3CL-PG-05"], "margin": 500}}
+ ],
+ "sinks": [
+  {"node": "DRc", "label": "Dilution unit (condensing inlet)"},
+  {"node": "GT", "label": "Mixture tank GT-01", "when": {"open": ["AV-06"], "closed": ["AV-04"]}},
+  {"node": "GT", "label": "Mixture tank GT-01", "when": {"pressureBelow": ["3CL-PG-01", "3CL-PG-05"]}},
+  {"node": "DRs", "label": "Dilution unit, flushed through the still line", "when": {"open": ["AV-07"], "closed": ["AV-02"]}},
+  {"node": "SP", "label": "3SP service pump (off-model)"}
+ ],
+ "manual": {
+  "MV-01": {"normal": "open"}, "MV-02": {"normal": "closed"}, "MV-03": {"normal": "closed"}, "MV-04": {"normal": "open"},
+  "MV-05": {"normal": "open"},
+  "MV-06": {"normal": "closed"}, "3SP-MV-02": {"normal": "closed"}, "RV-02": {"normal": "closed"}
+ },
+ "edges": [
+  {"id": "still-in",   "a": "DRs",  "b": "TPi",  "seg": "still", "flow3d": ["still"], "d": "M405,64 L560,64 L560,87"},
+  {"id": "tp",         "a": "TPi",  "b": "R128", "seg": "still", "pump": "TP-01", "passWhenOff": ["3CL-PG-02", "3CL-PG-03"], "flow3d": ["still"], "d": "M560,87 L560,128"},
+  {"id": "av01",       "a": "R128", "b": "R172", "seg": "still", "valve": "AV-01", "flow3d": ["still"], "d": "M560,128 L560,172"},
+  {"id": "r172-196",   "a": "R172", "b": "R196", "seg": "still", "d": "M560,172 L560,196"},
+  {"id": "r196-270",   "a": "R196", "b": "R270", "seg": "still", "d": "M560,196 L560,270"},
+  {"id": "r270-292",   "a": "R270", "b": "R292", "seg": "fp", "d": "M560,270 L560,292"},
+  {"id": "av02",       "a": "R292", "b": "FPi",  "seg": "fp", "valve": "AV-02", "d": "M560,292 L560,318 L487,318"},
+  {"id": "fp",         "a": "FPi",  "b": "FPo",  "seg": "fp", "pump": "FP-01", "d": "M487,318 L453,318"},
+  {"id": "fp-out",     "a": "FPo",  "b": "B70",  "seg": "cp", "flow3d": ["fpcp"], "d": "M453,318 L70,318"},
+  {"id": "mv04",       "a": "B70",  "b": "CPi",  "seg": "cp", "manual": "MV-04", "d": "M70,318 L70,291"},
+  {"id": "cp",         "a": "CPi",  "b": "L250", "seg": "cp", "pump": "CP-01", "d": "M70,291 L70,250"},
+  {"id": "l250-210",   "a": "L250", "b": "L210", "seg": "cp", "d": "M70,250 L70,210"},
+  {"id": "av03",       "a": "B70",  "b": "L210", "seg": "cp", "valve": "AV-03", "d": "M70,318 L30,318 L30,210 L70,210"},
+  {"id": "l210-196",   "a": "L210", "b": "L196", "seg": "cond", "d": "M70,210 L70,196"},
+  {"id": "av04",       "a": "L196", "b": "NTi",  "seg": "cond", "valve": "AV-04", "flow3d": ["cptrap"], "d": "M70,196 L70,158"},
+  {"id": "nt01",       "a": "NTi",  "b": "NTo",  "seg": "cond", "flow3d": ["cond"], "d": "M70,158 L70,126"},
+  {"id": "av05",       "a": "NTo",  "b": "L88",  "seg": "cond", "valve": "AV-05", "flow3d": ["cond"], "d": "M70,126 L70,88"},
+  {"id": "cond-in",    "a": "L88",  "b": "DRc",  "seg": "cond", "flow3d": ["cond", "ret"], "d": "M70,88 L70,52 L255,52"},
+  {"id": "av06",       "a": "L196", "b": "T360", "seg": "mid", "valve": "AV-06", "flow3d": ["cpgt"], "d": "M70,196 L360,196"},
+  {"id": "mv05",       "a": "T360", "b": "GT",   "seg": "mid", "manual": "MV-05", "d": "M360,196 L360,223"},
+  {"id": "t360-470",   "a": "T360", "b": "T470", "seg": "mid", "d": "M360,196 L470,196"},
+  {"id": "av07",       "a": "T470", "b": "R196", "seg": "mid", "valve": "AV-07", "oneWay": true, "flow3d": ["gt"], "d": "M470,196 L560,196"},
+  {"id": "rv02",       "a": "R128", "b": "T470", "seg": "byp", "manual": "RV-02", "d": "M560,128 L470,128 L470,196"},
+  {"id": "trap-line",  "a": "NTo",  "b": "S250", "seg": "gt", "flow3d": ["svc"], "d": "M70,126 L250,126 L250,270"},
+  {"id": "s250-360",   "a": "S250", "b": "S360", "seg": "gt", "flow3d": ["svc"], "d": "M250,270 L360,270"},
+  {"id": "mv06",       "a": "GT",   "b": "S360", "seg": "gt", "manual": "MV-06", "d": "M360,249 L360,270"},
+  {"id": "av08",       "a": "S360", "b": "R270", "seg": "gt", "valve": "AV-08", "oneWay": true, "flow3d": ["svc"], "d": "M360,270 L560,270"},
+  {"id": "3sp",        "a": "R270", "b": "SP",   "seg": "gt", "manual": "3SP-MV-02", "d": "M560,270 L641,270 L641,296 L735,296"},
+  {"id": "mv03",       "a": "L88",  "b": "R172", "seg": "byp", "manual": "MV-03", "d": "M70,88 L440,88 L440,172 L560,172"},
+  {"id": "mv02",       "a": "L250", "b": "R292", "seg": "byp", "manual": "MV-02", "d": "M70,250 L230,250 L230,292 L560,292"}
+ ]
+}

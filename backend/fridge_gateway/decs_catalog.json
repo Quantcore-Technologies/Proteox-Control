@@ -1,0 +1,2085 @@
+{
+ "source": "Proteox System Manual MAN-NS-0002 rev H, Components APIs (pp.377-410)",
+ "note": "Getters only (types E/H). Setters (W) excluded.",
+ "entries": [
+  {
+   "uri": "oi.decs.proteox.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Proteox controller"
+  },
+  {
+   "uri": "oi.decs.proteox.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiProteoxStateRecord",
+   "section": "Proteox controller"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_CP_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Compressor pump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_CP_01.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiOnOffStateRecord",
+   "section": "Compressor pump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_CP_01.operating_hours.count",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCountRecord",
+   "section": "Compressor pump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_FP_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Forepump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_FP_01.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiOnOffStateRecord",
+   "section": "Forepump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_FP_01.pump.speed",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPumpSpeedRecord",
+   "section": "Forepump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_FP_01.electronics.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Forepump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_FP_01.motor.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Forepump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_FP_01.operating_hours.count",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCountRecord",
+   "section": "Forepump"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_01.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_02.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_02.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_03.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_03.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_04.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_04.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_05.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_05.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_06.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_06.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_07.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_07.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_08.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_AV_08.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.OVC_AV_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.OVC_AV_01.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiValveStateRecord",
+   "section": "Valves"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_PS_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure detectors"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_PS_01.state",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureSwitchStateRecord",
+   "section": "Pressure detectors"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_PS_02.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure detectors"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_PS_02.state",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureSwitchStateRecord",
+   "section": "Pressure detectors"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_PS_03.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure detectors"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_PS_03.state",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureSwitchStateRecord",
+   "section": "Pressure detectors"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_01.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_02.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_02.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_03.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_03.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_04.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_04.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_05.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_05.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_06.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PG_06.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3SP_PG_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3SP_PG_01.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.OVC_PG_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.OVC_PG_01.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "Pressure gauges"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiOnOffStateRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiOnOffStateRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.helium.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.high_side.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.inlet_water.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.low_side.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.motor.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.oil.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.outlet_water.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.operating_hours.count",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCountRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiOnOffStateRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.helium.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.high_side.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.inlet_water.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.low_side.pressure",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPressureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.motor.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.oil.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.outlet_water.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.operating_hours.count",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCountRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.compresor2_helium.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.cooler2_helium.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.cooler_helium.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_01.outlet2_water.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.compresor2_helium.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.cooler2_helium.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.cooler_helium.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_PTR.3CL_PTR_02.outlet2_water.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "PTR compressor(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiOnOffStateRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.speed",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPumpSpeedRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiOnOffStateRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.pump.speed",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiPumpSpeedRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.bearing.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.electronics.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.motor.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.motor.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.motor_casing.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.power_stage.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_01.pump_casing.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.operating_hours.count",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCountRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.state",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiOnOffStateRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.pump.speed",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiPumpSpeedRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.bearing.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.electronics.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.motor.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.motor.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.motor_casing.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.power_stage.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_TP.3CL_TP_02.pump_casing.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Turbo(s)"
+  },
+  {
+   "uri": "oi.decs.proteox.AUX_UPS.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.proteox.AUX_UPS.state",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiUpsStateRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.proteox.AUX_UPS.psu.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.proteox.AUX_UPS.ups.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.setpoint",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiControlLoopRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.DRI_MIX_H.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_controlDRI_MIX_CL.DRI_MIX_H.power",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiHeaterPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.DRI_MIX_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.DRI_MIX_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.DRI_MIX_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_MIX_CL.DRI_MIX_S.dissipated.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_CLD_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_CLD_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_CLD_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_CLD_S.dissipated.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STL_H.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STL_H.power",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiHeaterPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STL_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STL_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STL_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STL_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STL_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STL_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT1_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT1_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT1_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT1_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT1_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT1_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_controlPTR1_PT2_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT2_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT2_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT2_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT2_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR1_PT2_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT1_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT1_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT1_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT1_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT1_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT1_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT2_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT2_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT2_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT2_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT2_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.PTR2_PT2_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.setpoint",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiControlLoopRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_H.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_H.power",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiHeaterPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_H.heater.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_H.output.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.SRB_GGS_CL.SRB_GGS_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Uninterruptible power supply"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.setpoint",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiControlLoopRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_H_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_H_01.power",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiHeaterPowerRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_H_01.heater_current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_H_01.output_voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_S_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_S_01.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_S_01.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_S_01.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_S_01.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_01.DRI_PT2H_S_01.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.setpoint",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiControlLoopRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_H.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_H.power",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiHeaterPowerRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_H.heater_current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_H.output_voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT1H_CL.DRI_PT1H_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.setpoint",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiControlLoopRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_H_02.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_H_02.power",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiHeaterPowerRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_H_02.heater_current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_H_02.output_voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_S_02.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_S_02.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_S_02.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_S_02.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_S_02.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_PT2H_CL_02.DRI_PT2H_S_02.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.setpoint",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiControlLoopRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_H.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_H.power",
+   "types": [
+    "H",
+    "T"
+   ],
+   "record": "OiHeaterPowerRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_H.heater_current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_H.output_voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_S.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_S.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_S.resistance",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiResistanceRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_S.current",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCurrentRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_S.power",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiPowerRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.temperature_control.DRI_STLH_CL.DRI_STLH_S.voltage",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiVoltageRecord",
+   "section": "Rapid Warm Up Kit (optional)"
+  },
+  {
+   "uri": "oi.decs.flow_control.3CL_FM_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Flow meter (optional)"
+  },
+  {
+   "uri": "oi.decs.flow_control.3CL_FM_01.flow",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiMolarFlowRecord",
+   "section": "Flow meter (optional)"
+  },
+  {
+   "uri": "oi.decs.flow_control.3CL_FM_01.electronics.temperature",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiTemperatureRecord",
+   "section": "Flow meter (optional)"
+  },
+  {
+   "uri": "oi.decs.flow_control.3CL_FM_01.operating_hours.count",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCountRecord",
+   "section": "Flow meter (optional)"
+  },
+  {
+   "uri": "oi.decs.magnetic_field_control.VRM_01.rag_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiCumulativeStatus",
+   "section": "Magnet (optional)"
+  },
+  {
+   "uri": "oi.decs.proteox.3CL_GHS.3CL_VT_01.leak_status",
+   "types": [
+    "E",
+    "T"
+   ],
+   "record": "OiLeakDetectorRecord",
+   "section": "Water leak detector (optional)"
+  }
+ ]
+}

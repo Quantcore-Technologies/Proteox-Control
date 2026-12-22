@@ -1,0 +1,23 @@
+{
+    "system":  {
+                   "profile":  "systems/proteox.json"
+               },
+    "server":  {
+                   "host":  "127.0.0.1",
+                   "port":  8097,
+                   "corsOrigins":  [
+
+                                   ],
+                   "staticDir":  "../../web"
+               },
+    "decsDirect":  {
+                       "mode":  "failover",
+                       "credentialsFile":  "../.private/decsvisa.env",
+                       "pollSeconds":  5
+                   },
+    "logging":  {
+                    "intervalSeconds":  60,
+                    "retentionDays":  400,
+                    "database":  "../data/fridge-gateway.sqlite3"
+                }
+}

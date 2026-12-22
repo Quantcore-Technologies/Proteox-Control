@@ -1,0 +1,46 @@
+/* Semantic roles. Night (default) = black HUD; Day = Braun/Swiss concrete. Signal palette via [data-ti-signal]. */
+:root,[data-theme="dark"]{
+--surface-canvas:var(--ti-black);
+--surface-card:var(--ti-carbon-850);
+--surface-raised:var(--ti-carbon-700);
+--surface-raised-2:var(--ti-carbon-600);
+--surface-light:var(--ti-gray-200);
+--surface-light-raised:var(--ti-gray-300);
+--surface-paper:var(--ti-paper);
+--surface-ink:var(--ti-black);
+--ink-1:var(--ti-paper);--ink-2:var(--ti-gray-400);--ink-3:var(--ti-gray-500);
+--on-light:var(--ti-carbon-950);--on-light-2:var(--ti-carbon-600);
+--stroke-primary:var(--ti-black);
+--stroke-hairline:var(--ti-carbon-600);
+--stroke-light-line:var(--ti-gray-300);
+--shadow-ink:var(--ti-black);
+--logo-filter:none;/* @kind other */
+--accent-signal-ink:var(--accent-signal);
+}
+[data-theme="light"]{
+--surface-canvas:var(--ti-gray-200);
+--surface-card:var(--ti-white);
+--surface-raised:var(--ti-gray-100);
+--surface-raised-2:var(--ti-gray-300);
+--surface-light:var(--ti-paper);
+--surface-light-raised:var(--ti-gray-200);
+--surface-paper:var(--ti-white);
+--surface-ink:var(--ti-carbon-950);
+--ink-1:var(--ti-carbon-950);--ink-2:var(--ti-carbon-600);--ink-3:var(--ti-gray-500);
+--on-light:var(--ti-carbon-950);--on-light-2:var(--ti-carbon-600);
+--stroke-primary:var(--ti-black);
+--stroke-hairline:var(--ti-gray-300);
+--stroke-light-line:var(--ti-gray-300);
+--shadow-ink:var(--ti-black);
+--logo-filter:invert(1);/* @kind other */
+--accent-signal-ink:var(--accent-ink-light);
+}
+:root,[data-ti-signal="lime"]{--accent-signal:var(--signal-lime);--accent-signal-deep:var(--signal-lime-deep);--on-signal:var(--on-signal-lime);--on-signal-2:#3D4F0C;--accent-ink-light:#5C7F12}
+[data-ti-signal="cyan"]{--accent-signal:var(--signal-cyan);--accent-signal-deep:var(--signal-cyan-deep);--on-signal:var(--on-signal-cyan);--on-signal-2:#0B5F63;--accent-ink-light:#0B7F84}
+[data-ti-signal="orange"]{--accent-signal:var(--signal-orange);--accent-signal-deep:var(--signal-orange-deep);--on-signal:var(--on-signal-orange);--on-signal-2:#5A2600;--accent-ink-light:#C85300}
+[data-ti-signal="yellow"]{--accent-signal:var(--signal-yellow);--accent-signal-deep:var(--signal-yellow-deep);--on-signal:var(--on-signal-yellow);--on-signal-2:#4D4400;--accent-ink-light:#6B5E00}
+/* --m-accent = signal as FILL; --m-accent-ink = signal as TEXT / LINE (darkened on light surfaces for contrast).
+   Module-scoped ink set. Every Module re-declares these, so children adapt to whatever surface they sit on. */
+:root,[data-theme],[data-ti-signal]{
+--m-bg:var(--surface-canvas);--m-fg:var(--ink-1);--m-fg2:var(--ink-2);--m-raised:var(--surface-raised);--m-line:var(--stroke-hairline);--m-accent:var(--accent-signal);--m-accent-ink:var(--accent-signal-ink);--m-on-accent:var(--on-signal);--m-logo-filter:var(--logo-filter);/* @kind other */
+}

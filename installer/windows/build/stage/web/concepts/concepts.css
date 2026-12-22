@@ -1,0 +1,51 @@
+/* Shared by the gas schematic (2D) and the isometric view (3D). Uses the dashboard's design-system
+   tokens (Inter, ink, accent-signal, status colours) loaded from ../_ds. */
+:root { --sheet:#FFFFFF; --zone:#F4F7F9; --line:#DDE5EA; --canvas:#E9EDF0;
+  --v0:#FFFFFF; --v1:#EEF2F5; --v2:#DDE5EA; --v3:#C3CED6; --v4:#8A9AA6; --glass:rgba(255,255,255,.78);
+  --mixfill:#DCEFFF; --ln2:#D3EAFB; }
+html[data-theme="dark"] { --sheet:#11161D; --zone:#222A33; --line:#2A3540; --canvas:#0A0E13;
+  --v0:#3A4652; --v1:#2B3540; --v2:#232E39; --v3:#19212A; --v4:#5C6B78; --glass:rgba(17,22,29,.78);
+  --mixfill:#173049; --ln2:#16324A; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html, body { margin:0; height:100%; background:var(--canvas); color:var(--ink-1); font:13px/1.4 var(--font-ui); -webkit-font-smoothing:antialiased; overflow:hidden; }
+/* minimal accent scrollbars */
+* { scrollbar-width:thin; scrollbar-color:var(--accent-signal) transparent; }
+::-webkit-scrollbar { width:4px; height:4px; } ::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--accent-signal); border-radius:4px; }
+#app { position:fixed; inset:0; display:grid; grid-template-columns:minmax(0,1fr) 320px; grid-template-rows:auto minmax(0,1fr); }
+@media (max-width: 1100px) { #app { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr) auto; } aside { max-height:34vh; } }
+header { grid-column:1 / -1; position:relative; display:flex; align-items:center; gap:10px; padding:10px 16px; flex-wrap:wrap; background:var(--glass); backdrop-filter:blur(20px); border-bottom:1px solid var(--line); z-index:5; }
+header h1 { font-size:15px; font-weight:750; margin:0 6px 0 0; letter-spacing:-.01em; white-space:nowrap; }
+.hpill, .pill { font:inherit; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 11px; border-radius:8px; background:var(--sheet); border:1px solid var(--line); white-space:nowrap; color:var(--ink-1); text-decoration:none; cursor:pointer; }
+.modes { display:flex; gap:4px; flex-wrap:wrap; }
+.modes button { font:inherit; font-size:12px; font-weight:600; padding:5px 11px; border-radius:8px; border:1px solid var(--line); background:var(--sheet); cursor:pointer; color:var(--ink-1); }
+.modes button.on { background:var(--accent-signal); color:#05070A; border-color:var(--accent-signal); font-weight:750; }
+.modes .sep { width:1px; background:var(--line); margin:0 4px; }
+#stage { position:relative; min-height:0; display:flex; padding:12px; }
+#sheet { position:relative; flex:1; min-width:0; min-height:0; background:var(--sheet); border:1px solid var(--line); border-radius:6px; box-shadow:0 8px 28px rgba(20,40,60,.07); padding:8px; overflow:hidden; }
+#banner { position:absolute; left:50%; top:20px; transform:translateX(-50%); padding:6px 14px; border-radius:2px; background:#05070A; border:1px solid #2A3540; color:var(--accent-signal); font-size:11px; font-weight:800; letter-spacing:.08em; z-index:3; white-space:nowrap; }
+#mini { display:none; position:absolute; left:20px; top:20px; z-index:4; gap:6px; align-items:center; }
+#mini select, #mini button { font:inherit; font-size:11.5px; font-weight:650; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:var(--sheet); color:var(--ink-1); cursor:pointer; }
+#tip { position:fixed; z-index:9; max-width:300px; padding:9px 11px; border-radius:2px; background:#05070A; color:#fff; font-size:12px; line-height:1.45; pointer-events:none; box-shadow:0 8px 30px rgba(0,0,0,.25); }
+#tip .m { color:var(--accent-signal); font-weight:650; }
+aside { overflow-y:auto; padding:14px 16px 18px; background:var(--glass); backdrop-filter:blur(20px); border-left:1px solid var(--line); display:flex; flex-direction:column; gap:14px; }
+aside h2 { margin:0 0 6px; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--ink-2); }
+aside h3 { margin:0; font-size:15px; font-weight:750; }
+.ref { font-size:11px; color:var(--ink-2); }
+.txt { font-size:12.5px; line-height:1.5; }
+.chips { display:flex; flex-wrap:wrap; gap:4px; }
+.chip { font-size:11px; font-weight:700; padding:2px 8px; border-radius:3px; border:1px solid var(--line); background:var(--sheet); }
+.chip.g { background:var(--accent-signal); border-color:var(--accent-signal); color:#05070A; }
+.legend { display:flex; flex-direction:column; gap:6px; }
+.row { display:flex; align-items:center; gap:8px; font-size:12px; }
+.sw { width:30px; border-radius:1px; flex:none; }
+.note { font-size:11px; color:var(--ink-2); line-height:1.45; }
+/* embedded in the dashboard: drawing only, with a compact view selector */
+html.embed, html.embed body { background:transparent; }
+html.embed #app { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr); }
+html.embed header, html.embed aside, html.embed #hint { display:none; }
+html.embed #stage { padding:0; }
+html.embed #sheet { background:transparent; border:0; box-shadow:none; padding:0; border-radius:0; }
+html.embed #mini { display:flex; left:6px; top:4px; }
+html.embed #banner { left:auto; right:6px; top:4px; transform:none; padding:4px 8px; font-size:9.5px; letter-spacing:.06em; }

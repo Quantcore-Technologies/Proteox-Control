@@ -1,0 +1,6 @@
+:root{
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;
+--module-pad:20px;--module-pad-mobile:16px;--bento-gap:12px;--bento-gap-l:16px;
+--control-s:32px;/* @kind spacing */--control-m:44px;/* @kind spacing */--control-l:56px;/* @kind spacing */--control-xl:72px;/* @kind spacing */
+--content-max:1440px;/* @kind spacing */
+}

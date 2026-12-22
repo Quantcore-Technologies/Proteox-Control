@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-ti-meta="sans" data-ti-signal="lime">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../assets/brand/px.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/brand/px-180.png">
+<link rel="apple-touch-icon" href="../assets/brand/px-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proteox gas schematic</title>
+<link rel="stylesheet" href="../_ds/quantcore-swiss-utilitarian-design-syste-4c776a47-7b99-4a6e-b6e3-30e1aac1ca58/tokens/fonts.css">
+<link rel="stylesheet" href="../_ds/quantcore-swiss-utilitarian-design-syste-4c776a47-7b99-4a6e-b6e3-30e1aac1ca58/tokens/colors.css">
+<link rel="stylesheet" href="../_ds/quantcore-swiss-utilitarian-design-syste-4c776a47-7b99-4a6e-b6e3-30e1aac1ca58/tokens/typography.css">
+<link rel="stylesheet" href="../_ds/quantcore-swiss-utilitarian-design-syste-4c776a47-7b99-4a6e-b6e3-30e1aac1ca58/tokens/theme.css">
+<link rel="stylesheet" href="concepts.css">
+<style>
+  /* schematic: flat, hairline + 2 px strokes, 1.5 px corners, Inter type scale from the design system */
+  #map { display:block; width:100%; height:100%; font-family:var(--font-ui); --s:1; --sd:1; }
+  .pipe { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .bridge { fill:none; stroke:var(--sheet); stroke-linecap:butt; }
+  .junction { fill:var(--ink-1); stroke:var(--sheet); stroke-width:1.5; }
+  .run { fill:none; stroke:#FFFFFF; stroke-width:2.2; stroke-linecap:round; stroke-dasharray:0.1 14; animation:run 1s linear infinite; }
+  .todo rect { fill:none; stroke:#FA6800; stroke-width:2.6; animation:todo 1.4s ease-in-out infinite; }
+  .todo .tb { fill:#FA6800; stroke:none; animation:none; }
+  .todo text { font-size:11.5px; font-weight:700; fill:#05070A; }
+  @keyframes todo { 50% { opacity:.35; } }
+  @media (prefers-reduced-motion:reduce) { .todo rect { animation:none; } }
+  @keyframes run { to { stroke-dashoffset:-14.1; } }
+  .arrow { fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .spin { animation:spin 1.2s linear infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  /* compressor: four chevrons squeeze in on the gas at the centre */
+  .squeeze { animation:squeeze 1.1s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes squeeze { 0%, 100% { transform:scale(1); } 55% { transform:scale(.72); } }
+  .squeeze-core { animation:core 1.1s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes core { 0%, 100% { transform:scale(1); } 55% { transform:scale(.6); } }
+  @media (prefers-reduced-motion:reduce) { .spin, .squeeze, .squeeze-core { animation:none; } }
+  .sc { transform:scale(var(--s)); } .sc.sd { transform:scale(var(--sd)); }
+  .zone { fill:var(--zone); }
+  /* type: tag = DS meta (sans, uppercase, tracked); value = h3 readout; unit = h5 */
+  .t-tag { font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; fill:var(--ink-2); }
+  .t-tag.small { font-size:9.5px; }
+  .t-sub { font-size:10px; font-weight:500; fill:var(--ink-2); }
+  .t-val { font-weight:600; letter-spacing:-.02em; fill:var(--ink-1); font-variant-numeric:tabular-nums; }
+  .t-unit { font-weight:600; letter-spacing:0; fill:var(--ink-2); }
+  .gauge .t-tag, .gauge .t-val { paint-order:stroke; stroke:var(--sheet); stroke-width:4px; stroke-linejoin:round; }
+  .glead { stroke:var(--ink-3); stroke-width:1.2; fill:none; }
+  .gmark { stroke:var(--ink-1); stroke-width:1.5; }
+  .vbody { stroke-width:1.5; }
+  .valve.open .vbody { fill:var(--accent-signal); stroke:var(--ink-1); }
+  .valve.shut .vbody { fill:var(--sheet); stroke:var(--ink-3); }
+  .valve.rv .vbody { fill:var(--sheet); stroke:#F0A30A; }
+  .vg { fill:var(--sheet); stroke:var(--ink-1); stroke-width:1.5; stroke-linejoin:round; }
+  .vg.on { fill:var(--ink-1); }
+  .vseat { stroke:var(--ink-1); stroke-width:2.4; stroke-linecap:round; }
+  .valve.shut .vg, .valve.shut .vseat { stroke:var(--ink-3); }
+  .valve.rv .vg, .valve.rv .vseat { stroke:#B87800; }
+  .vhandle { stroke:var(--ink-1); stroke-width:2; stroke-linecap:round; fill:none; }
+  .valve.shut .vhandle { stroke:var(--ink-3); }
+  .vspring { stroke:#B87800; stroke-width:1.4; fill:none; }
+  .pbody { fill:var(--sheet); stroke:var(--ink-1); stroke-width:2; }
+  .pump.on .pbody { fill:var(--accent-signal); stroke:#05070A; }
+  .pump.on .pg { stroke:#05070A; }
+  .pgdot { fill:var(--ink-1); stroke:none; } .pump.on .pgdot { fill:#05070A; }
+  /* lime (open / running) surfaces always carry black ink, in both themes */
+  .valve.open .vbody { stroke:#05070A; } .valve.open .vg { stroke:#05070A; fill:var(--accent-signal); } .valve.open .vg.on { fill:#05070A; } .valve.open .vseat { stroke:#05070A; }
+  /* dark theme: softer vessel outlines, light-grey idle shading */
+  :root[data-theme="dark"] .vessel { stroke:#C3CDD5; } :root[data-theme="dark"] .flange, :root[data-theme="dark"] .stub, :root[data-theme="dark"] .plate, :root[data-theme="dark"] .saddle, :root[data-theme="dark"] .port rect { fill:#C3CDD5; }
+  :root[data-theme="dark"] .valve.shut .vbody { fill:#1A2129; stroke:#6B7884; } :root[data-theme="dark"] .valve.shut .vg, :root[data-theme="dark"] .valve.shut .vseat, :root[data-theme="dark"] .valve.shut .vhandle { stroke:#8A97A3; }
+  :root[data-theme="dark"] .pump:not(.on) .pbody { fill:#1A2129; }
+  .pg { fill:none; stroke:var(--ink-1); stroke-width:2; stroke-linecap:round; }
+  .vessel { fill:var(--sheet); stroke:var(--ink-1); stroke-width:2; }
+  .flange { fill:var(--ink-1); }
+  .stub { fill:var(--ink-1); }
+  .plate { fill:var(--ink-1); }
+  .seam { stroke:var(--ink-3); stroke-width:1; fill:none; }
+  .saddle { fill:var(--ink-1); }
+  .mixfill { fill:var(--mixfill); }
+  .gasline { stroke-width:2; fill:none; }
+  /* 2 h temperature trends under the dilution-unit readings */
+  .spark { fill:none; stroke:var(--ink-2); stroke-width:1.3; stroke-linejoin:round; stroke-linecap:round; }
+  .sbase { fill:none; stroke:var(--line); stroke-width:1; }
+  .sdot { stroke:var(--ink-1); stroke-width:1; }
+  .ln2 { fill:var(--ln2); }
+  .coil { fill:none; stroke:var(--ink-1); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+  .port rect { fill:var(--ink-1); }
+  .rvalve path { stroke:#F0A30A; stroke-width:2; } .rvalve rect { fill:var(--sheet); stroke:#F0A30A; stroke-width:2; }
+  .switch path { stroke:var(--ink-3); stroke-width:1.5; } .switch rect { fill:var(--status-ok); } .switch.alarm rect { fill:var(--status-alert); }
+  .callout rect { fill:#05070A; stroke:#2A3540; stroke-width:1; } .callout text { font-size:10px; font-weight:800; letter-spacing:.06em; fill:var(--accent-signal); }
+  .hot { cursor:help; }
+  .hot:hover .vbody, .hot:hover .pbody, .hot:hover .gmark { stroke-width:2.6; }
+  /* very small panels: keep the drawing and the readings, drop the minor labels */
+  #map.compact .minor, #map.compact .gtag, #map.compact .t-sub { display:none; }
+  /* collapsed inside the dashboard: no hover details, the whole drawing opens the panel */
+  html.collapsed #map { cursor:pointer; } html.collapsed #map * { pointer-events:none; }
+  html.collapsed #mini { display:none; }
+  /* inside the dashboard a click opens the part's detail card; the selected part gets the dashboard's blue frame */
+  html.embed .hot { cursor:pointer; }
+  .hitrow { fill:transparent; }
+  .selbox { fill:rgba(0,80,239,.06); stroke:#0050EF; stroke-width:2.5; pointer-events:none; }
+  :root[data-theme="dark"] .selbox { fill:rgba(92,157,255,.08); stroke:#5C9DFF; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Gas schematic</h1>
+    <span class="hpill" id="state">connecting…</span>
+    <div class="modes" id="modes"></div>
+    <span style="flex:1"></span>
+    <a class="hpill" href="flow-iso.html" id="to3d">3D isometric</a>
+  </header>
+  <div id="stage">
+    <div id="mini"><select id="modeSel" aria-label="View"></select></div>
+    <span id="banner" hidden></span>
+    <div id="sheet"><svg id="map" preserveAspectRatio="xMidYMid meet" aria-label="Proteox 3He/4He mixture circuit"></svg></div>
+  </div>
+  <aside>
+    <div>
+      <h2 id="modeKind">LIVE</h2>
+      <h3 id="modeTitle">—</h3>
+      <div class="ref" id="modeRef"></div>
+    </div>
+    <div class="txt" id="modeText"></div>
+    <div><h2>OPEN VALVES</h2><div class="chips" id="openChips"></div></div>
+    <div><h2>PUMPS RUNNING</h2><div class="chips" id="pumpChips"></div></div>
+    <div>
+      <h2>LINES</h2>
+      <div class="legend">
+        <div class="row"><span class="sw" style="height:8px; background:#0050EF"></span>High-pressure side: pump exhaust → CP-01 → NT-01 → condensing line</div>
+        <div class="row"><span class="sw" style="height:6px; background:#5CB3FF"></span>Pumping side and the tank / trap return lines (all carry mixture)</div>
+        <div class="row"><span class="sw" style="height:4px; background:#F0A30A"></span>Vacuum / service ports (3SP, OVC)</div>
+        <div class="row"><span class="sw" style="height:3px; background:repeating-linear-gradient(90deg,#8A9AA6 0 5px,transparent 5px 10px)"></span>Manual jumper, normally closed (solid when it carries gas)</div>
+        <div class="note">White arrows = gas flowing now. Pale = open, no flow; paler = closed off. Dots are junctions; arcs are crossings without a connection. Readings are coloured by their operating limits (green → yellow → red); the lines under the temperatures are the last 2 h. The tank fills with gas in proportion to PG-01 (84 kPa = full). Hover any part for its name and state.</div>
+      </div>
+    </div>
+    <div>
+      <h2>GAS STREAMS IN THIS VIEW</h2>
+      <div id="streamLegend" class="legend"></div>
+    </div>
+    <div class="note" id="src"></div>
+  </aside>
+</div>
+<div id="tip" hidden></div>
+<script type="module" src="flow-2d.js"></script>
+</body>
+</html>

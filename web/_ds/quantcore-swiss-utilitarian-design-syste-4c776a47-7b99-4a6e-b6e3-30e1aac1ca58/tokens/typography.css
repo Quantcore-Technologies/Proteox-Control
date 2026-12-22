@@ -1,0 +1,22 @@
+:root{
+--font-display:"Inter","Inter Display","Helvetica Neue",Helvetica,Arial,sans-serif; /* opsz auto → Display cut ≥ 32px */
+--font-ui:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+--font-mono:"Fira Code",ui-monospace,Menlo,monospace; /* machine text only: LED, logs, code */
+--font-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+--font-num:var(--font-ui); /* tabular numbers in tables, axes, chips */
+
+/* Readouts: medium weight, massive, tabular, tight */
+--type-readout-xl:160px;--type-readout-l:96px;--type-readout:72px;--type-readout-m:48px;--type-readout-s:32px;
+--readout-weight:500;--readout-tracking:-0.045em;--readout-leading:0.88;
+/* Display headings: ultra-bold uppercase */
+--type-display-l:56px;--type-display:40px;--type-display-s:28px;--type-display-xs:20px;
+--display-weight:800;--display-tracking:-0.035em;--display-leading:0.92;
+/* Interface */
+--type-body:15px;--type-body-leading:1.5;--type-ui:14px;--type-label:12px;
+/* Tags & metadata = the archival voice. Face via [data-ti-meta="serif|sans|mono"] (serif default). */
+--font-meta:var(--font-serif);--type-tag:14px;--type-tag-s:13px;--type-tag-l:16px;--tag-tracking:0.03em;--tag-weight:400;--tag-case:uppercase;/* @kind other */
+--type-tick:11px;
+}
+[data-ti-meta="serif"]{--font-meta:var(--font-serif);--type-tag:14px;--type-tag-s:13px;--type-tag-l:16px;--tag-tracking:0.03em;--tag-weight:400}
+[data-ti-meta="sans"]{--font-meta:var(--font-ui);--type-tag:11px;--type-tag-s:10px;--type-tag-l:12px;--tag-tracking:0.08em;--tag-weight:700}
+[data-ti-meta="mono"]{--font-meta:var(--font-mono);--type-tag:11px;--type-tag-s:10px;--type-tag-l:13px;--tag-tracking:0.08em;--tag-weight:700}

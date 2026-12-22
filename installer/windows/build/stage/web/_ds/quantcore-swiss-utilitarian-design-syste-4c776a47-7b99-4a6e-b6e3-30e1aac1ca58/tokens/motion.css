@@ -1,0 +1,5 @@
+:root{
+--ease-mech:cubic-bezier(.2,0,0,1);/* @kind other */
+--dur-press:80ms;/* @kind other */--dur-toggle:160ms;/* @kind other */--dur-panel:240ms;/* @kind other */--dur-expand:360ms;/* @kind other */--dur-flip:480ms;/* @kind other */--dur-needle:600ms;/* @kind other */
+}
+@media (prefers-reduced-motion:reduce){:root{--dur-press:0ms;/* @kind other */--dur-toggle:0ms;/* @kind other */--dur-panel:0ms;/* @kind other */--dur-expand:0ms;/* @kind other */--dur-flip:0ms;/* @kind other */--dur-needle:0ms;/* @kind other */}}

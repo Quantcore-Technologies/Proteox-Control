@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proteox · circulation loop map (concept)</title>
+<style>
+  :root { --bg:#EEF2F5; --card:#FFFFFF; --ink:#05070A; --ink2:#5B6773; --line:#C9D3DA; --pipe:#33414D; --he:#2E8BEA; --ok:#60A917; --warn:#E3C800; --alarm:#E51400; --off:#B9C6D0; --cold:#1BA1E2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(1200px 700px at 30% 20%, #F7F9FB, var(--bg)); color:var(--ink); font:14px/1.4 Inter, "Segoe UI", system-ui, sans-serif; }
+  header { display:flex; align-items:center; gap:14px; padding:14px 22px; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; letter-spacing:-.01em; }
+  .pill { font-size:11px; font-weight:700; letter-spacing:.06em; padding:4px 10px; border-radius:9999px; background:#fff; border:1px solid var(--line); }
+  .muted { color:var(--ink2); font-size:12.5px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px; padding:0 22px 22px; }
+  @media (max-width: 1100px) { main { grid-template-columns:1fr; } }
+  .card { background:rgba(255,255,255,.72); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.8); border-radius:16px; box-shadow:0 8px 32px rgba(20,40,60,.08); }
+  .map { padding:8px; overflow-x:auto; }
+  svg { width:100%; height:auto; display:block; min-width:760px; font-family:inherit; }
+  aside { padding:16px 18px; display:flex; flex-direction:column; gap:14px; }
+  aside h2 { font-size:12px; letter-spacing:.08em; margin:0; color:var(--ink2); }
+  .row { display:flex; align-items:center; gap:10px; font-size:12.5px; }
+  .sw { width:26px; height:10px; border-radius:6px; flex:none; }
+  ol { margin:0; padding-left:18px; font-size:12.5px; color:var(--ink); }
+  ol li { margin:3px 0; }
+  .flow { stroke:var(--he); stroke-width:5; fill:none; stroke-linecap:round; stroke-dasharray:1 13; animation:run 1.1s linear infinite; }
+  @keyframes run { to { stroke-dashoffset:-14; } }
+  .pipe { stroke:var(--pipe); stroke-width:2.2; fill:none; stroke-linejoin:round; }
+  .pipe.idle { stroke:#9AA7B2; stroke-dasharray:5 5; }
+  .tag { font-size:11px; font-weight:700; letter-spacing:.04em; fill:var(--ink); }
+  .sub { font-size:10px; fill:var(--ink2); }
+  .val { font-size:11.5px; font-weight:700; fill:var(--ink); font-variant-numeric:tabular-nums; }
+  .zone { font-size:10px; font-weight:700; letter-spacing:.12em; fill:var(--ink2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Circulation loop map</h1>
+  <span class="pill" id="state">—</span>
+  <span class="muted" id="note">Concept: the ³He circuit as one loop, drawn against temperature. Live, read-only.</span>
+</header>
+<main>
+  <div class="card map"><svg id="map" viewBox="0 0 1110 770" aria-label="Proteox ³He circulation loop"></svg></div>
+  <aside class="card">
+    <h2>HOW TO READ IT</h2>
+    <ol>
+      <li>The <b>right column</b> goes up: the still is pumped by TP-01 out of the cryostat.</li>
+      <li>The <b>top run</b> (warm): through AV-01, AV-02 and FP-01, then <b>compressor CP-01 or the AV-03 bypass</b>, shown as two parallel tracks.</li>
+      <li>The <b>bottom warm run</b>: cleaned in the <b>NT-01 LN₂ trap</b> (AV-04 and AV-05).</li>
+      <li>The <b>left cryostat column</b> goes down: the condensing line crosses each plate (PT1 → PT2 → still → cold plate) into the <b>mixing chamber</b>. ³He then crosses back to the still, which closes the loop.</li>
+      <li><b>Inside the loop</b>: the GT-01 tank. It feeds out through AV-07 (PG-03 sits after it) and gets gas back through AV-06. The service line via AV-08 is dashed while it is closed.</li>
+    </ol>
+    <h2>LEGEND</h2>
+    <div class="row"><span class="sw" style="background:repeating-linear-gradient(90deg,var(--he) 0 3px,transparent 3px 9px)"></span>gas moving (direction of travel)</div>
+    <div class="row"><span class="sw" style="background:var(--pipe)"></span>open, no flow</div>
+    <div class="row"><span class="sw" style="background:repeating-linear-gradient(90deg,#9AA7B2 0 5px,transparent 5px 10px)"></span>closed / isolated branch</div>
+    <div class="row"><span class="sw" style="background:linear-gradient(90deg,var(--ok),var(--warn),var(--alarm))"></span>reading: best → alarm limit</div>
+    <div class="row"><span class="sw" style="background:linear-gradient(90deg,#FDE7D9,#DDEFFC 40%,#BFE3FA)"></span>temperature zones, room → mK</div>
+    <h2>WHY THIS LAYOUT</h2>
+    <div class="muted">The P&amp;ID is right for plumbing. It doesn't show where the gas is in the thermal path or which branch is carrying it. Here the loop reads in one direction, the cold part is drawn to scale by stage, and branches that carry nothing fade out. Normally-closed manual bypasses (MV-02, MV-03, RV-02) are hidden while they are closed.</div>
+    <div class="muted" id="src"></div>
+  </aside>
+</main>
+<script>
+(() => {
+  const API = new URLSearchParams(location.search).get('api') || '';
+  const url = p => (API ? API.replace(/\/$/, '') : '') + p;
+  const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('map');
+  let model = null, L = null, root = null;
+
+  // ---- geometry (concept coordinates; one entry per flow-model edge) ----------------------
+  const N = { DRs: [940, 505], TPi: [940, 245], R128: [940, 195], R172: [940, 145], R196: [850, 90], R270: [780, 90], R292: [720, 90],
+              FPi: [630, 90], FPo: [550, 90], B70: [500, 90], CPi: [420, 50], L250: [330, 50], L210: [270, 90], L196: [210, 90],
+              NTi: [290, 252], NTo: [390, 252], L88: [530, 252], DRc: [740, 655], T360: [580, 152], T470: [720, 152], GT: [640, 182], S250: [470, 218], S360: [640, 218], SP: [780, 30] };
+  const P = (...pts) => 'M' + pts.map(p => p.join(',')).join(' L');
+  const G = {
+    'still-in': P(N.DRs, N.TPi), tp: P(N.TPi, N.R128), av01: P(N.R128, N.R172), 'r172-196': P(N.R172, [940, 90], N.R196),
+    'r196-270': P(N.R196, N.R270), 'r270-292': P(N.R270, N.R292), av02: P(N.R292, N.FPi), fp: P(N.FPi, N.FPo), 'fp-out': P(N.FPo, N.B70),
+    mv04: P(N.B70, [500, 50], N.CPi), cp: P(N.CPi, N.L250), 'l250-210': P(N.L250, [270, 50], N.L210),
+    av03: P(N.B70, [500, 130], [270, 130], N.L210), 'l210-196': P(N.L210, N.L196),
+    av04: P(N.L196, [150, 90], [150, 252], N.NTi), nt01: P(N.NTi, N.NTo), av05: P(N.NTo, N.L88), 'cond-in': P(N.L88, [740, 252], N.DRc),
+    av06: P(N.L196, [210, 152], N.T360), mv05: P(N.T360, [580, 182], [612, 182]), 't360-470': P(N.T360, N.T470),
+    av07: P(N.T470, [850, 152], N.R196), mv06: P([640, 205], N.S360), 'trap-line': P(N.NTo, [390, 218], N.S250),
+    's250-360': P(N.S250, N.S360), av08: P(N.S360, [780, 218], N.R270), '3sp': P(N.R270, N.SP)
+  };
+  const DILUTION = P(N.DRc, [940, 655], N.DRs);   // mixing chamber -> still (inside the dilution unit)
+  // symbol positions
+  const AVPOS = { 'AV-01': [940, 170, 'v'], 'AV-02': [675, 90, 'h'], 'AV-03': [385, 130, 'h'], 'AV-04': [220, 252, 'h'], 'AV-05': [460, 252, 'h'],
+                  'AV-06': [430, 152, 'h', 'below'], 'AV-07': [815, 152, 'h'], 'AV-08': [780, 175, 'v'] };
+  const PUMPS = { 'TP-01': [940, 220, 'Turbo', true], 'FP-01': [590, 90, 'Forepump'], 'CP-01': [375, 50, 'Compressor'] };
+  // [x, y, tag, what, label side]
+  const GAUGES = { '3CL-PG-02': [990, 262, 'PG-02', 'turbo inlet', 'below'], '3CL-PG-04': [548, 118, 'PG-04', 'FP exhaust', 'below'], '3CL-PG-05': [288, 18, 'PG-05', 'CP exhaust', 'left'],
+                   '3CL-PG-06': [340, 290, 'PG-06', 'cold trap', 'below'], '3CL-PG-03': [893, 125, 'PG-03', 'after AV-07', 'above'], '3CL-PG-01': [510, 185, 'PG-01', 'tank line', 'below'] };
+  const PLATES = [['DRI-PT1-S', 'PT1', 360], ['DRI-PT2-S', 'PT2', 430], ['DRI-STL-S', 'Still', 505], ['DRI-CLD-S', 'Cold plate', 575], ['DRI-MIX-S', 'Mixing chamber', 655]];
+
+  // ---- helpers ------------------------------------------------------------------------
+  const el = (tag, attrs, parent, text) => { if (typeof parent === 'string') { text = parent; parent = null; } const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; (parent || root || svg).appendChild(e); return e; };
+  const rev = d => 'M' + (d.match(/-?[0-9.]+,-?[0-9.]+/g) || []).reverse().join(' L');
+  const si = (v, u) => { if (typeof v !== 'number' || !isFinite(v)) return '—'; if (u === 'degC') return v.toFixed(1) + ' °C';
+    const pre = { '-6': 'µ', '-3': 'm', '0': '', '3': 'k', '6': 'M' }; let e = v === 0 ? 0 : Math.max(-6, Math.min(u === 'K' ? 0 : 6, Math.floor(Math.log10(Math.abs(v)) / 3) * 3));
+    return (v / Math.pow(10, e)).toPrecision(3).replace('-', '−') + ' ' + pre[e] + u; };
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const mix = (a, b, t) => '#' + hex(a).map((x, i) => Math.round(x + (hex(b)[i] - x) * t).toString(16).padStart(2, '0')).join('');
+  const grade = r => { const c = (L.limits || {}).colors || {}, ok = c.ok || '#60A917', wn = c.warn || '#E3C800', al = c.alarm || '#E51400';
+    if (!r || typeof r.grade !== 'number') return '#5B6773'; const g = r.grade;
+    return g <= 0.35 ? mix(ok, wn, g / 0.35 * 0.25) : g <= 0.65 ? mix(ok, wn, 0.25 + (g - 0.35) / 0.3 * 0.75) : mix(wn, al, Math.min(1, (g - 0.65) / 0.35)); };
+  const isOpen = id => ((L.valves || {})[id] || {}).actual === 'Open';
+  const pumpOn = id => ((L.pumps || {})[id] || {}).actual === 'On';
+  const P_ = id => (((L.pressures || {})[id]) || {}).value;
+
+  // same rules as the dashboard (flow model: pumps / oneWay are directional, dead ends pruned)
+  function flowCalc() {
+    const m = model, man = id => ((m.manual || {})[id] || {}).normal !== 'closed';
+    const open = e => (!e.valve || isOpen(e.valve)) && (!e.manual || man(e.manual)) && (!e.pump || pumpOn(e.pump));
+    const when = w => !w ? true : w.pressureAbove ? P_(w.pressureAbove[0]) > P_(w.pressureAbove[1]) : w.pressureBelow ? P_(w.pressureBelow[0]) < P_(w.pressureBelow[1]) : true;
+    const src = m.sources.filter(x => when(x.when)).map(x => x.node), snk = m.sinks.filter(x => when(x.when)).map(x => x.node);
+    let E = m.edges.filter(open); const term = new Set(src.concat(snk));
+    for (let ch = true; ch;) { const deg = {}; E.forEach(e => { deg[e.a] = (deg[e.a] || 0) + 1; deg[e.b] = (deg[e.b] || 0) + 1; });
+      const k = E.filter(e => !((deg[e.a] === 1 && !term.has(e.a)) || (deg[e.b] === 1 && !term.has(e.b)))); ch = k.length !== E.length; E = k; }
+    const adj = {}, radj = {}, link = (u, v, e) => { (adj[u] = adj[u] || []).push({ v, e }); (radj[v] = radj[v] || []).push({ u, e }); };
+    E.forEach(e => { link(e.a, e.b, e); if (!e.pump && !e.oneWay) link(e.b, e.a, e); });
+    const walk = (st, A, key) => { const seen = new Set(), q = []; st.forEach(n => { seen.add(n + '|0'); q.push([n, 0]); });
+      while (q.length) { const [u, p] = q.shift(); (A[u] || []).forEach(x => { const n = x[key], np = p || (x.e.pump ? 1 : 0), k = n + '|' + np; if (!seen.has(k)) { seen.add(k); q.push([n, np]); } }); } return seen; };
+    const F = walk(src, adj, 'v'), B = walk(snk, radj, 'u'), res = {}, openIds = new Set(E.map(e => e.id));
+    E.forEach(e => { for (const [u, v, dir] of [[e.a, e.b, 1], [e.b, e.a, -1]]) { if (dir < 0 && (e.pump || e.oneWay)) continue;
+      for (const p of [0, 1]) for (const q of [0, 1]) if (!res[e.id] && F.has(u + '|' + p) && B.has(v + '|' + q) && (p || q || e.pump)) res[e.id] = dir; } });
+    return { res, openIds };
+  }
+
+  // ---- drawing ------------------------------------------------------------------------
+  function render() {
+    svg.textContent = ''; root = svg;
+    const T = L.temperatures || {}, colors = (L.limits || {}).colors || {};
+    // temperature zones behind everything (warm top -> mK bottom)
+    const defs = el('defs', {});
+    const lg = el('linearGradient', { id: 'zone', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    [['0', '#FFF4EC'], ['0.36', '#F3F7FB'], ['0.55', '#E3F1FC'], ['1', '#CFE9FB']].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, lg));
+    el('rect', { x: 0, y: 0, width: 1110, height: 770, rx: 14, fill: 'url(#zone)' });
+    el('text', { x: 18, y: 26, class: 'zone' }, 'ROOM TEMPERATURE · GAS HANDLING (GHS)');
+    root = el('g', { transform: 'translate(0,40)' });
+    // cryostat / OVC can
+    const ovc = (L.pressures || {})['OVC-PG-01'] || {}, vac = typeof ovc.value === 'number' ? Math.max(0, Math.min(1, Math.log10(101325 / Math.max(0.01, ovc.value)) / Math.log10(101325 / 0.01))) : 0;
+    el('rect', { x: 690, y: 300, width: 325, height: 405, rx: 22, fill: 'rgba(255,255,255,.35)', stroke: grade(ovc), 'stroke-width': 3 });
+    el('text', { x: 1028, y: 684, class: 'tag' }, 'OVC');
+    el('text', { x: 1028, y: 699, class: 'val', fill: grade(ovc) }, si(ovc.value, 'Pa'));
+    el('text', { x: 1028, y: 713, class: 'sub' }, 'vacuum ' + Math.round(vac * 100) + ' %');
+    el('text', { x: 760, y: 292, class: 'zone' }, 'CRYOSTAT · DILUTION UNIT');
+    // plates (to scale by stage) with live temperatures
+    PLATES.forEach(([id, name, y]) => { const r = T[id] || {};
+      el('line', { x1: 700, x2: 1005, y1: y, y2: y, stroke: '#7FA9C9', 'stroke-width': 1.2, 'stroke-dasharray': '2 4' });
+      el('text', { x: 1028, y: y - 4, class: 'sub' }, name);
+      el('text', { x: 1028, y: y + 11, class: 'val', fill: grade(r) }, r.value > 0 ? si(r.value, 'K') : '—'); });
+    const ptr = [T['PTR1-PT1-S'], T['PTR1-PT2-S']];
+    el('text', { x: 845, y: 352, class: 'sub', 'text-anchor': 'middle' }, 'PTR 1st ' + si((ptr[0] || {}).value, 'K'));
+    el('text', { x: 845, y: 422, class: 'sub', 'text-anchor': 'middle' }, 'PTR 2nd ' + si((ptr[1] || {}).value, 'K'));
+    // NT-01 LN2 dewar
+    el('rect', { x: 300, y: 228, width: 80, height: 48, rx: 10, fill: '#DDEFFC', stroke: '#1BA1E2', 'stroke-width': 1.5 });
+    el('text', { x: 340, y: 222, class: 'tag', 'text-anchor': 'middle' }, 'NT-01');
+    el('text', { x: 340, y: 270, class: 'sub', 'text-anchor': 'middle' }, 'LN₂ trap 77 K');
+    // GT-01 tank
+    el('rect', { x: 612, y: 162, width: 56, height: 44, rx: 12, fill: '#fff', stroke: '#33414D', 'stroke-width': 1.5 });
+    el('text', { x: 640, y: 189, class: 'tag', 'text-anchor': 'middle' }, 'GT-01');
+
+    // pipes: open = solid, closed / pruned = dashed grey; flowing = animated overlay
+    const { res, openIds } = flowCalc();
+    model.edges.forEach(e => { const d = G[e.id]; if (!d) return; el('path', { d, class: 'pipe' + (openIds.has(e.id) ? '' : ' idle') }); });
+    el('path', { d: DILUTION, class: 'pipe' });
+    model.edges.forEach(e => { const d = G[e.id], dir = res[e.id]; if (!d || !dir) return; el('path', { d: dir > 0 ? d : rev(d), class: 'flow' }); });
+    if (res['cond-in'] && res['still-in']) el('path', { d: DILUTION, class: 'flow', style: 'stroke:#7CC4FF' });
+    el('text', { x: 840, y: 672, class: 'sub', 'text-anchor': 'middle' }, 'mixing chamber → still (phase boundary)');
+    el('text', { x: 752, y: 470, class: 'sub', transform: 'rotate(90 752 470)' }, 'condensing line ↓');
+    el('text', { x: 956, y: 470, class: 'sub', transform: 'rotate(-90 956 470)' }, 'still pumping ↑');
+
+    // valves
+    Object.entries(AVPOS).forEach(([id, [x, y, o, side]]) => { const on = isOpen(id), g = el('g', { transform: 'translate(' + x + ',' + y + ')' + (o === 'v' ? ' rotate(90)' : '') });
+      el('path', { d: 'M-9,-7 L9,7 L9,-7 L-9,7 Z', fill: on ? (colors.ok || '#60A917') : '#fff', stroke: '#05070A', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, g);
+      el('text', { x: x + (o === 'v' ? 14 : 0), y: y + (o === 'v' ? 4 : side === 'below' ? 24 : -13), class: 'tag', 'text-anchor': o === 'v' ? 'start' : 'middle' }, id); });
+    // pumps
+    Object.entries(PUMPS).forEach(([id, [x, y, name, vert]]) => { const on = pumpOn(id);
+      el('circle', { cx: x, cy: y, r: 13, fill: on ? (colors.ok || '#60A917') : '#fff', stroke: '#05070A', 'stroke-width': 1.5 });
+      el('path', { d: 'M' + (x - 6) + ',' + (y - 6) + ' L' + (x + 7) + ',' + y + ' L' + (x - 6) + ',' + (y + 6) + ' Z', fill: on ? '#fff' : '#9AA7B2' });
+      if (vert) { el('text', { x: x + 20, y: y - 2, class: 'tag' }, id); el('text', { x: x + 20, y: y + 11, class: 'sub' }, name + ' · ' + (on ? 'on' : 'off')); }
+      else { el('text', { x, y: y - 19, class: 'tag', 'text-anchor': 'middle' }, id); el('text', { x, y: y - 31, class: 'sub', 'text-anchor': 'middle' }, name + ' · ' + (on ? 'on' : 'off')); } });
+    // gauges
+    Object.entries(GAUGES).forEach(([id, [x, y, tag, what, side]]) => { const r = (L.pressures || {})[id] || {};
+      const g = el('g', { transform: 'translate(' + x + ',' + y + ')' });
+      el('rect', { x: -42, y: -11, width: 84, height: 22, rx: 11, fill: '#fff', stroke: grade(r), 'stroke-width': 2 }, g);
+      el('text', { x: 0, y: 4, class: 'val', 'text-anchor': 'middle' }, g).textContent = si(r.value, 'Pa');
+      const lp = { below: [0, 23, 'middle'], above: [0, -16, 'middle'], left: [-48, 4, 'end'], right: [48, 4, 'start'] }[side || 'below'];
+      el('text', { x: lp[0], y: lp[1], class: 'sub', 'text-anchor': lp[2] }, g).textContent = tag + ' · ' + what; });
+    el('text', { x: 780, y: 24, class: 'sub', 'text-anchor': 'middle' }, '3SP service');
+    // still heater / bypass note
+    const f = L.fridge || {};
+    document.getElementById('state').textContent = (f.major || '—') + (f.minor ? ' · ' + f.minor : '') + (isOpen('AV-03') && !pumpOn('CP-01') ? ' · bypass on' : '');
+    document.getElementById('src').textContent = 'Source: ' + ((L.source || {}).fridge || '—') + ' · updated ' + new Date().toLocaleTimeString();
+  }
+
+  async function tick() { try { L = await (await fetch(url('/api/live'), { cache: 'no-store' })).json(); if (model) render(); }
+    catch (e) { document.getElementById('note').textContent = 'Gateway unreachable: ' + e.message; } }
+  fetch(url('/api/flow-model'), { cache: 'no-store' }).then(r => r.json()).then(m => { model = m; tick(); setInterval(tick, 3000); })
+    .catch(e => { document.getElementById('note').textContent = 'Flow model unavailable: ' + e.message; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+:root{
+/* ── Quantcore brand palette (verbatim from the Technical resonator / Quantcore App system) ── */
+--qc-lime:#C5F843;--qc-lime-600:#9FD617;--qc-lime-800:#5C7F12;--qc-lime-100:#EEFFC4;
+--qc-cyan:#23FDFC;--qc-cyan-600:#00D9DA;--qc-cyan-800:#0B7F84;
+--qc-blue:#0050EF;--qc-blue-400:#3C7BFF;
+--qc-yellow:#E3C800;--qc-yellow-400:#FFE44D;
+--qc-magenta:#D80073;--qc-magenta-400:#FF4FA5;
+--qc-red:#E51400;
+--qc-green:#60A917;--qc-green-400:#8FD93F;
+--qc-orange:#FA6800;--qc-orange-deep:#A0522D;
+--qc-teal:#00ABA9;
+
+/* ── Carbon neutrals (Quantcore) + pure ink/paper for hardware contrast ── */
+--ti-black:#000000;--ti-carbon-950:#05070A;--ti-carbon-900:#0A0E13;--ti-carbon-850:#11161D;--ti-carbon-800:#19212A;--ti-carbon-700:#232E39;--ti-carbon-600:#33414D;
+--ti-gray-500:#5C6B78;--ti-gray-400:#8A9AA6;--ti-gray-300:#B9C6D0;--ti-gray-200:#DDE5EA;--ti-gray-100:#E9EEF1;--ti-paper:#F2F5F7;--ti-white:#FFFFFF;
+
+/* ── Signal palettes: ONE high-vis accent per product, reserved for active state, live path, critical metric ── */
+--signal-lime:#C5F843;--signal-lime-deep:#9FD617;--on-signal-lime:#05070A;
+--signal-cyan:#23FDFC;--signal-cyan-deep:#00D9DA;--on-signal-cyan:#05070A;
+--signal-orange:#FA6800;--signal-orange-deep:#C85300;--on-signal-orange:#05070A;
+--signal-yellow:#E3C800;--signal-yellow-deep:#B9A300;--on-signal-yellow:#05070A;
+
+/* ── Status (never swapped) ── */
+--status-alert:#E51400;--status-ok:#60A917;--status-warn:#E3C800;--status-info:#0050EF;--status-live:#23FDFC;
+--on-status-alert:#FFFFFF;--on-status-ok:#05070A;--on-status-warn:#05070A;--on-status-info:#FFFFFF;
+
+/* ── Viz: data neutral, fit = signal, series cycle, quantized 5-step ramps ── */
+--viz-1:#C5F843;--viz-2:#23FDFC;--viz-3:#FA6800;--viz-4:#D80073;--viz-5:#E3C800;--viz-6:#0050EF;--viz-7:#8A9AA6;--viz-8:#60A917;
+--ramp-signal-0:#11161D;--ramp-signal-1:#33414D;--ramp-signal-2:#5C7F12;--ramp-signal-3:#9FD617;--ramp-signal-4:#C5F843;
+--ramp-heat-0:#05070A;--ramp-heat-1:#A0522D;--ramp-heat-2:#FA6800;--ramp-heat-3:#E3C800;--ramp-heat-4:#F2F5F7;
+--ramp-div-neg:#D80073;--ramp-div-mid:#33414D;--ramp-div-pos:#23FDFC;
+}

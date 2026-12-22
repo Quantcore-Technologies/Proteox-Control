@@ -1,0 +1,3 @@
+# Core service: Python standard library only.
+# Only needed for decsDirect.mode = failover | always (own read-only DECS session):
+autobahn>=23.1
