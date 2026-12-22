@@ -1,22 +1,16 @@
 name: proteox-control
 
-# Changes under proteox-control/: unit tests on Linux and Windows, then the Windows installer and the
+# Unit tests on Linux and Windows, then the Windows installer and the
 # Linux archive as workflow artifacts. A tag like proteox-control-v1.2.0 also publishes both as a GitHub release.
 on:
   push:
     branches: [main]
     tags: ['proteox-control-v*']
-    paths: ['proteox-control/**', '.github/workflows/proteox-control.yml']
   pull_request:
-    paths: ['proteox-control/**', '.github/workflows/proteox-control.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
-
-defaults:
-  run:
-    working-directory: proteox-control
 
 jobs:
   test:
@@ -32,13 +26,13 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install autobahn==26.11.2
       - name: Unit tests
-        working-directory: proteox-control/backend
+        working-directory: backend
         run: python -m unittest discover -s tests -t . -v
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Gas-flow rules
-        working-directory: proteox-control/backend
+        working-directory: backend
         run: node --test tests/flow.test.mjs
 
   windows-installer:
@@ -57,7 +51,7 @@ jobs:
           $file = (Get-Content version.txt -TotalCount 1).Trim()
           if ("${{ github.ref_type }}" -eq "tag") {
             $v = "${{ github.ref_name }}".Replace("proteox-control-v", "")
-            if ($v -ne $file) { throw "Tag version $v does not match proteox-control/version.txt ($file)" }
+            if ($v -ne $file) { throw "Tag version $v does not match version.txt ($file)" }
           } else { $v = "$file-dev." + "${{ github.sha }}".Substring(0, 7) }
           "version=$v" >> $env:GITHUB_OUTPUT
       - name: Build FridgeGateway-Setup.exe
@@ -66,7 +60,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows-installer
-          path: proteox-control/installer/windows/dist/*.exe
+          path: installer/windows/dist/*.exe
           if-no-files-found: error
 
   linux-package:
@@ -92,7 +86,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: linux-package
-          path: proteox-control/installer/linux/dist/*.tar.gz
+          path: installer/linux/dist/*.tar.gz
           if-no-files-found: error
 
   release:
@@ -101,9 +95,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    defaults:
-      run:
-        working-directory: .
     steps:
       - uses: actions/download-artifact@v4
         with:
