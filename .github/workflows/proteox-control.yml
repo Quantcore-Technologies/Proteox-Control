@@ -1,0 +1,118 @@
+name: proteox-control
+
+# Changes under proteox-control/: unit tests on Linux and Windows, then the Windows installer and the
+# Linux archive as workflow artifacts. A tag like proteox-control-v1.2.0 also publishes both as a GitHub release.
+on:
+  push:
+    branches: [main]
+    tags: ['proteox-control-v*']
+    paths: ['proteox-control/**', '.github/workflows/proteox-control.yml']
+  pull_request:
+    paths: ['proteox-control/**', '.github/workflows/proteox-control.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: proteox-control
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install autobahn==26.11.2
+      - name: Unit tests
+        working-directory: proteox-control/backend
+        run: python -m unittest discover -s tests -t . -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Gas-flow rules
+        working-directory: proteox-control/backend
+        run: node --test tests/flow.test.mjs
+
+  windows-installer:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: py
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          $file = (Get-Content version.txt -TotalCount 1).Trim()
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $v = "${{ github.ref_name }}".Replace("proteox-control-v", "")
+            if ($v -ne $file) { throw "Tag version $v does not match proteox-control/version.txt ($file)" }
+          } else { $v = "$file-dev." + "${{ github.sha }}".Substring(0, 7) }
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Build FridgeGateway-Setup.exe
+        shell: powershell
+        run: ./installer/windows/build.ps1 -Version "${{ steps.ver.outputs.version }}" -Python "${{ steps.py.outputs.python-path }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: proteox-control/installer/windows/dist/*.exe
+          if-no-files-found: error
+
+  linux-package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: ver
+        run: |
+          file="$(head -n1 version.txt | tr -d '\r ')"
+          if [ "${{ github.ref_type }}" = tag ]; then v="${GITHUB_REF_NAME#proteox-control-v}"; else v="$file-dev.${GITHUB_SHA::7}"; fi
+          [ "${{ github.ref_type }}" != tag ] || [ "$v" = "$file" ] || { echo "tag $v != version.txt $file"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Build the Linux archive
+        run: |
+          chmod +x backend/scripts/linux/*.sh installer/linux/package.sh
+          installer/linux/package.sh "${{ steps.ver.outputs.version }}"
+      - name: Check the archive's setup in dry-run mode
+        run: |
+          mkdir -p /tmp/t && tar -xzf installer/linux/dist/*.tar.gz -C /tmp/t
+          printf 'status\n\n' | python3 /tmp/t/fridge-gateway-*/backend/scripts/linux/fridge_setup.py --dry-run --plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-package
+          path: proteox-control/installer/linux/dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [windows-installer, linux-package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd out && sha256sum * > SHA256SUMS.txt)
+          gh release create "${{ github.ref_name }}" out/* --repo "${{ github.repository }}" \
+            --title "Proteox Control ${GITHUB_REF_NAME#proteox-control-v}" --generate-notes
